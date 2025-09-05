@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BindingSample"
+             x:Class="BindingSample.MainPage"
+             x:Name="SelfPage">
+
+    <ContentPage.BindingContext>
+        <local:MainPageViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <StackLayout>
+            <Button Text="Update Item" HorizontalOptions="Center" Command="{Binding UpdateCommand}" />
+            <CollectionView
+                Header="{Binding Data}"
+                VerticalOptions="FillAndExpand">
+                <CollectionView.HeaderTemplate>
+                    <DataTemplate x:DataType="local:Data">
+                        <ContentView Margin="0,0,0,2">
+                            <StackLayout>
+                                <ContentView IsVisible="{Binding HasData}">
+                                    <Label Text="{Binding StringValue}" HeightRequest="50" BackgroundColor="Red" />
+                                </ContentView>
+
+                                <Label Text="Property in MVVM" IsVisible="{Binding Source={x:Reference SelfPage}, Path=BindingContext.IsVisible}" />
+                            </StackLayout>
+                        </ContentView>
+                    </DataTemplate>
+                </CollectionView.HeaderTemplate>
+            </CollectionView>
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>
